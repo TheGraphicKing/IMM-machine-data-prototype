@@ -84,3 +84,10 @@ The simulator (`src/sim`) starts at 06:00, warms up to 11:42 and then ticks ever
 Colour and type follow the Lyzr brand system (logos and illustrations not used): warm greyscale from Off-white `#FAFAF9` to Black `#1F2022`, Orange `#FE4B1E` as the single accent (now marker, plan line, active nav, focus), Navy as a supporting data colour. Charts are drawn in ink tints; status hues are muted (sage, ochre, steel, brick) and appear as dots, thin edges and chips rather than large fills. Type: Inter (stand-in for Aeonik, which is licensed) for everything read, JetBrains Mono uppercase for labels and table headers. Light (Off-white) is the default theme; dark uses the Black ramp.
 
 Wherever a number has a shape, it is drawn rather than written: towers for plant output (`src/three/GroupNetwork.tsx`), flows for where time and money went, isometric blocks for the floor, rings for A × P × Q (`src/ui/diagrams.tsx`, `src/ui/charts.tsx`). Text is kept to one line per idea, with generous whitespace and a 13 px base size.
+
+## Sales assets
+
+| Path | What it is |
+|---|---|
+| `/landing/` | One-scroll product landing page: live 3D factory hero, exploded "four layers" product view, a breakdown followed from signal to rupee, role tabs with real screenshots, module cards, OEE and ROI calculators, pilot plan and FAQ. Source: `public/landing/index.html` (self-hosted three.js and GSAP in `public/landing/vendor/`, screenshots in `public/landing/assets/`). Set `CONTACT` at the top of its script to show an email or phone for booking pilots. |
+| `/IMMDATA-brochure.pdf` (also `/brochure`) | 8-page A4 sales brief to send after a meeting. Source: `marketing/brochure/brochure.html`; rebuild with `node marketing/brochure/build.mjs "Contact line"` (needs the `playwright` package and Chromium). |

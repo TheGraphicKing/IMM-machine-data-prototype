@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IMMDATA · Sales brief</title>
+<style>
+@font-face { font-family: Inter; font-weight: 400; src: url(../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 500; src: url(../../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 400; src: url(../../node_modules/@fontsource/inter/files/inter-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02AF, U+20A0-20C0; }
+@font-face { font-family: Inter; font-weight: 600; src: url(../../node_modules/@fontsource/inter/files/inter-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02AF, U+20A0-20C0; }
+@font-face { font-family: Mono; font-weight: 400; src: url(../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Mono; font-weight: 500; src: url(../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2) format('woff2'); }
+@page { size: A4; margin: 0 }
+:root { --ink: #151617; --ink2: #1F2022; --paper: #FAFAF9; --paper2: #F1F0EE; --line: #E3E1DE; --tx: #1F2022; --tx2: #4A4744; --tx3: #6B675F; --mu: #A8A298; --o: #FE4B1E; --run: #4E8A68; --idle: #B8954A; --mc: #8C7DB5; --down: #B9533F; --navy: #043E77 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+html, body { margin: 0; padding: 0; background: #888 }
+body { font: 10pt/1.55 Inter, system-ui, sans-serif; color: var(--tx) }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--paper); page-break-after: always; break-after: page; padding: 18mm 16mm 16mm; display: flex; flex-direction: column; gap: 7mm }
+.page:last-child { page-break-after: auto; break-after: auto }
+.dark { background: var(--ink); color: #ECEAE6 }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -.025em; line-height: 1.08 }
+h2 { font-size: 26pt } h3 { font-size: 13pt; letter-spacing: -.01em } h4 { font-size: 11pt; letter-spacing: -.01em }
+p { margin: 0 }
+.eb { font: 500 7.5pt/1 Mono, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--o) }
+.lede { font-size: 11.5pt; color: var(--tx2); line-height: 1.5 }
+.dark .lede { color: #B8B4AD }
+.mu { color: var(--tx3) }
+.mono { font-family: Mono, monospace }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font: 7pt Mono, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--mu) }
+.logo { display: flex; align-items: center; gap: 8px; font: 600 12pt Inter; letter-spacing: .16em }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; display: flex; flex-direction: column; gap: 2mm }
+.card p { color: var(--tx3); font-size: 9pt; line-height: 1.5 }
+.shot { border-radius: 3mm; border: 1px solid var(--line); overflow: hidden; background: #fff; box-shadow: 0 6mm 14mm -6mm rgba(0,0,0,.25) }
+.shot img { display: block; width: 100% }
+.shot .bar { height: 5mm; background: var(--paper2); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 1.4mm; padding: 0 2.4mm }
+.shot .bar i { width: 1.6mm; height: 1.6mm; border-radius: 9px; background: #D2CFC9 }
+.shot .bar span { margin-left: 2mm; font: 6pt Mono; color: var(--tx3) }
+.formula { font: 8.5pt/1.7 Mono, monospace; background: var(--paper2); border-radius: 3mm; padding: 3.5mm 4mm; color: var(--tx2) }
+table { width: 100%; border-collapse: collapse; font-size: 9pt }
+th { text-align: left; font: 500 7pt Mono; letter-spacing: .08em; text-transform: uppercase; color: var(--tx3); padding: 2.4mm 2mm; border-bottom: 1px solid var(--line) }
+td { padding: 2.6mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--tx2) }
+td:first-child { color: var(--tx); font-weight: 600 }
+.num { font-weight: 600; font-variant-numeric: tabular-nums }
+.chip { align-self: flex-start; display: inline-flex; align-items: center; gap: 1.6mm; font: 500 7pt Mono; letter-spacing: .06em; text-transform: uppercase; padding: 1.2mm 2.4mm; border-radius: 99px; background: var(--paper2); color: var(--tx2) }
+.chip i { width: 1.8mm; height: 1.8mm; border-radius: 9px; background: var(--c) }
+.pn { font: 600 8pt Mono; color: var(--o) }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page dark" style="padding:0">
+  <div style="position:absolute;inset:0;background:radial-gradient(130mm 110mm at 78% 34%, rgba(254,75,30,.30), transparent 70%)"></div>
+  <img src="../../public/landing/assets/twin-crop.webp" alt="" style="position:absolute;right:-28mm;top:44mm;width:165mm;border-radius:5mm;transform:rotate(-5deg);box-shadow:0 20mm 40mm rgba(0,0,0,.6);opacity:.95">
+  <img src="../../public/landing/assets/phones-crop.webp" alt="" style="position:absolute;right:10mm;top:178mm;width:60mm;border-radius:4mm;transform:rotate(4deg);box-shadow:0 14mm 30mm rgba(0,0,0,.6);z-index:1">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(21,22,23,.95) 0%, rgba(21,22,23,.55) 52%, rgba(21,22,23,0) 80%), linear-gradient(0deg, rgba(21,22,23,1) 0%, rgba(21,22,23,0) 40%)"></div>
+  <div style="position:relative;z-index:2;padding:20mm 16mm;display:flex;flex-direction:column;height:100%">
+    <div class="logo"><svg width="22" height="18" viewBox="0 0 26 22"><rect x="0" y="12" width="6" height="10" rx="1.5" fill="#ECEAE6" opacity=".55"/><rect x="10" y="6" width="6" height="16" rx="1.5" fill="#ECEAE6" opacity=".8"/><rect x="20" y="0" width="6" height="22" rx="1.5" fill="#FE4B1E"/></svg>IMMDATA</div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:7mm;max-width:118mm">
+      <span class="eb">Machine data platform for injection moulding</span>
+      <h1 style="font-size:46pt;letter-spacing:-.04em;line-height:1">Your machines already know <span style="color:var(--o)">what went wrong.</span></h1>
+      <p class="lede" style="font-size:12.5pt">IMMDATA reads every injection moulding machine across your plants and turns its signals into OEE, breakdown tickets and rupees. The right number reaches the right person in seconds.</p>
+      <div style="display:flex;gap:8mm;margin-top:4mm;font-size:9pt;color:#B8B4AD">
+        <span><b style="display:block;font-size:20pt;color:#fff;letter-spacing:-.02em">Live</b>status of every press</span>
+        <span><b style="display:block;font-size:20pt;color:#fff;letter-spacing:-.02em">A × P × Q</b>OEE from the machine</span>
+        <span><b style="display:block;font-size:20pt;color:var(--o);letter-spacing:-.02em">₹</b>every loss has an owner</span>
+      </div>
+    </div>
+    <div style="margin-top:16mm;display:flex;justify-content:space-between;font:7pt Mono;letter-spacing:.1em;text-transform:uppercase;color:#6B675F"><span>Sales brief · 2026</span><span>by AGG Technology</span></div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM + WHAT IT IS -->
+<section class="page">
+  <span class="eb">01 · The problem</span>
+  <h2 style="max-width:150mm">A plant loses money in minutes. Most groups find out at month end.</h2>
+  <p class="lede" style="max-width:160mm">Every injection moulding machine already reports when it runs, stops, slows down or makes a bad part. On most shop floors that signal goes nowhere. Stops are noticed late, reasons are guessed at shift end, and the owner sees the cost a month later in the P&amp;L.</p>
+  <table>
+    <tr><th style="width:30mm"></th><th>Today</th><th>With IMMDATA</th></tr>
+    <tr><td>A machine stops</td><td>Noticed when someone walks past. Twenty minutes can go by.</td><td style="color:var(--tx)">The machine signal reaches the supervisor's phone and the hall TV within seconds.</td></tr>
+    <tr><td>Why it stopped</td><td>Written in a register at shift end, from memory.</td><td style="color:var(--tx)">A ticket opens on the stop. Team, reason, photo and spare part are logged as the work happens.</td></tr>
+    <tr><td>OEE</td><td>Rebuilt in Excel each week and argued about.</td><td style="color:var(--tx)">Availability × performance × quality, live, for every machine, plant and region.</td></tr>
+    <tr><td>The cost</td><td>In the P&amp;L a month later, with nobody accountable.</td><td style="color:var(--tx)">Rupees lost today, split by the team that owns each loss, on the owner's phone.</td></tr>
+  </table>
+  <div style="margin-top:3mm;border-radius:5mm;background:var(--ink);color:#ECEAE6;padding:8mm;display:grid;grid-template-columns:1.1fr 1fr;gap:8mm;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:3mm">
+      <span class="eb">What IMMDATA is</span>
+      <h3 style="font-size:17pt;letter-spacing:-.02em">One platform, from machine signal to rupee.</h3>
+      <p style="color:#B8B4AD;font-size:9.5pt">IMMDATA connects to every press in your plants, whatever the make or age, and turns each second of machine time into the numbers your teams act on. Owners, directors, plant heads, supervisors, technicians and the whole shop floor share one version of the truth.</p>
+    </div>
+    <img src="../../public/landing/assets/home-net.webp" alt="" style="width:100%;border-radius:3mm">
+  </div>
+  <div class="foot"><span>IMMDATA · Sales brief</span><span>2</span></div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section class="page">
+  <span class="eb">02 · How it works</span>
+  <h2>Four layers, one flow of data.</h2>
+  <svg viewBox="0 0 700 300" style="width:100%">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A8A298"/></marker></defs>
+    <g font-family="Inter">
+      <rect x="0" y="20" width="160" height="230" rx="14" fill="#fff" stroke="#E3E1DE"/>
+      <text x="16" y="46" font-family="Mono" font-size="10" fill="#FE4B1E" letter-spacing="1.5">01 MACHINES</text>
+      <text x="16" y="70" font-size="14" font-weight="600" fill="#1F2022">Every press</text>
+      <g transform="translate(16,86)">
+        <rect width="38" height="28" rx="5" fill="#F1F0EE"/><circle cx="31" cy="7" r="3.5" fill="#4E8A68"/>
+        <rect x="44" width="38" height="28" rx="5" fill="#F1F0EE"/><circle cx="75" cy="7" r="3.5" fill="#4E8A68"/>
+        <rect x="88" width="38" height="28" rx="5" fill="#F1F0EE"/><circle cx="119" cy="7" r="3.5" fill="#B9533F"/>
+        <rect y="34" width="38" height="28" rx="5" fill="#F1F0EE"/><circle cx="31" cy="41" r="3.5" fill="#B8954A"/>
+        <rect x="44" y="34" width="38" height="28" rx="5" fill="#F1F0EE"/><circle cx="75" cy="41" r="3.5" fill="#4E8A68"/>
+        <rect x="88" y="34" width="38" height="28" rx="5" fill="#F1F0EE"/><circle cx="119" cy="41" r="3.5" fill="#8C7DB5"/>
+      </g>
+      <text x="16" y="178" font-size="10" fill="#6B675F">Any make or age:</text><text x="16" y="193" font-size="10" fill="#6B675F">Engel, Haitian, JSW,</text><text x="16" y="208" font-size="10" fill="#6B675F">Arburg, Toshiba, older</text><text x="16" y="223" font-size="10" fill="#6B675F">hydraulic presses</text>
+      <path d="M162 135 H 178" stroke="#A8A298" stroke-width="2" marker-end="url(#a)"/>
+      <rect x="180" y="20" width="160" height="230" rx="14" fill="#fff" stroke="#E3E1DE"/>
+      <text x="196" y="46" font-family="Mono" font-size="10" fill="#FE4B1E" letter-spacing="1.5">02 CONNECT</text>
+      <text x="196" y="70" font-size="14" font-weight="600" fill="#1F2022">Plant connector</text>
+      <g font-family="Mono" font-size="9.5" fill="#4A4744">
+        <rect x="196" y="84" width="128" height="22" rx="6" fill="none" stroke="#CFCCC7" stroke-dasharray="3 3"/><text x="206" y="99">OPC-UA</text>
+        <rect x="196" y="112" width="128" height="22" rx="6" fill="none" stroke="#CFCCC7" stroke-dasharray="3 3"/><text x="206" y="127">Euromap 63 / 77</text>
+        <rect x="196" y="140" width="128" height="22" rx="6" fill="none" stroke="#CFCCC7" stroke-dasharray="3 3"/><text x="206" y="155">PLC run / fault</text>
+        <rect x="196" y="168" width="128" height="22" rx="6" fill="none" stroke="#CFCCC7" stroke-dasharray="3 3"/><text x="206" y="183">Energy meters</text>
+        <rect x="196" y="196" width="128" height="22" rx="6" fill="none" stroke="#CFCCC7" stroke-dasharray="3 3"/><text x="206" y="211">Gate entry · ERP</text>
+      </g>
+      <path d="M342 135 H 358" stroke="#A8A298" stroke-width="2" marker-end="url(#a)"/>
+      <rect x="360" y="20" width="160" height="230" rx="14" fill="#FE4B1E"/>
+      <text x="376" y="46" font-family="Mono" font-size="10" fill="#FFE1D7" letter-spacing="1.5">03 IMMDATA</text>
+      <text x="376" y="70" font-size="14" font-weight="600" fill="#fff">The engine</text>
+      <g font-size="11" fill="#fff"><text x="376" y="100">OEE = A × P × Q</text><text x="376" y="124">Tickets and alerts</text><text x="376" y="148">₹ loss by owner</text><text x="376" y="172">Mould life and PM</text><text x="376" y="196">Plans and capacity</text><text x="376" y="220">Energy and trucks</text></g>
+      <path d="M522 135 H 538" stroke="#A8A298" stroke-width="2" marker-end="url(#a)"/>
+      <rect x="540" y="20" width="160" height="230" rx="14" fill="#151617"/>
+      <text x="556" y="46" font-family="Mono" font-size="10" fill="#FE4B1E" letter-spacing="1.5">04 PEOPLE</text>
+      <text x="556" y="70" font-size="14" font-weight="600" fill="#fff">Every role</text>
+      <g font-size="11" fill="#CFCCC7"><text x="556" y="100">Owner · money</text><text x="556" y="124">Director · all plants</text><text x="556" y="148">Plant head · shift</text><text x="556" y="172">Supervisor · phone</text><text x="556" y="196">Technician · phone</text><text x="556" y="220">Hall · 65″ TV</text></g>
+      <text x="0" y="285" font-size="10" fill="#6B675F">The machine signal is the source of truth. People only add what a machine cannot know: the reason, the team and the fix.</text>
+    </g>
+  </svg>
+  <h3>What IMMDATA measures, and where it comes from</h3>
+  <table>
+    <tr><th>Number</th><th>How it is calculated</th><th>Source</th></tr>
+    <tr><td>Availability</td><td>run time ÷ planned time</td><td>machine run / fault signal, shift plan</td></tr>
+    <tr><td>Performance</td><td>shots × standard cycle ÷ run time</td><td>shot counter, mould master</td></tr>
+    <tr><td>Quality</td><td>good parts ÷ all parts</td><td>reject entry, weight check</td></tr>
+    <tr><td>Output vs plan</td><td>good parts ÷ (capacity at standard × plan load)</td><td>cavities, standard cycle, plan</td></tr>
+    <tr><td>₹ lost</td><td>value at standard − actual, split by downtime, idle, mould change, speed and rejects</td><td>ERP prices and standard cost</td></tr>
+    <tr><td>MTTR, response</td><td>stop → team arrived → fixed → verified</td><td>tickets from the floor apps</td></tr>
+  </table>
+  <div class="foot"><span>IMMDATA · Sales brief</span><span>3</span></div>
+</section>
+
+<!-- 4 ONE BREAKDOWN -->
+<section class="page">
+  <span class="eb">03 · A breakdown, start to finish</span>
+  <h2 style="max-width:150mm">IMM-07 trips at 11:04. Here is what happens next.</h2>
+  <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:7mm;align-items:start">
+    <div style="display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)"><span class="pn">11:04</span><span><h4>The machine stops</h4><p class="mu" style="font-size:9pt">The controller reports a fault. IMMDATA opens a ticket and starts the stop clock. Nobody had to report it.</p></span></div>
+      <div style="display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)"><span class="pn">11:04</span><span><h4>The right people know</h4><p class="mu" style="font-size:9pt">Supervisor alert by app and SMS, and the hall TV turns red. If nobody acts in 30 minutes, the plant head is told.</p></span></div>
+      <div style="display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)"><span class="pn">11:06</span><span><h4>Two taps to send a team</h4><p class="mu" style="font-size:9pt">The supervisor picks Maintenance and a symptom, then adds a photo. The ticket now has an owner.</p></span></div>
+      <div style="display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)"><span class="pn">11:26</span><span><h4>"I'm on it"</h4><p class="mu" style="font-size:9pt">The technician accepts on their phone and the repair clock starts. Everyone sees who is fixing what.</p></span></div>
+      <div style="display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line)"><span class="pn">11:42</span><span><h4>Fixed, then verified</h4><p class="mu" style="font-size:9pt">Root cause and spare part are recorded. The machine signal confirms it is running, and production verifies.</p></span></div>
+      <div style="display:grid;grid-template-columns:16mm 1fr;gap:3mm;padding:3.6mm 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><span class="pn">11:43</span><span><h4>The loss is booked</h4><p class="mu" style="font-size:9pt">38 minutes and their value go to Maintenance and feed the month's root-cause list. Tomorrow's 08:00 briefing ranks it.</p></span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:5mm">
+      <div class="shot"><img src="../../public/landing/assets/phones-crop.webp" alt=""></div>
+      <div class="shot"><img src="../../public/landing/assets/tvui-hourly.webp" alt=""></div>
+      <p class="mu" style="font-size:8pt">Supervisor and technician apps, and the hall TV, all working from the same live ticket.</p>
+    </div>
+  </div>
+  <div style="border-radius:4mm;background:var(--paper2);padding:5mm 6mm;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm">
+    <div><span class="eb" style="color:var(--tx3)">Stop to team</span><div style="font-size:18pt;font-weight:600;letter-spacing:-.02em">minutes</div><p class="mu" style="font-size:8pt">measured on every ticket</p></div>
+    <div><span class="eb" style="color:var(--tx3)">Reasons logged</span><div style="font-size:18pt;font-weight:600;letter-spacing:-.02em">at source</div><p class="mu" style="font-size:8pt">not at shift end</p></div>
+    <div><span class="eb" style="color:var(--tx3)">Repeat failures</span><div style="font-size:18pt;font-weight:600;letter-spacing:-.02em">visible</div><p class="mu" style="font-size:8pt">same root cause, 7 days</p></div>
+    <div><span class="eb" style="color:var(--tx3)">Every rupee</span><div style="font-size:18pt;font-weight:600;letter-spacing:-.02em;color:var(--o)">owned</div><p class="mu" style="font-size:8pt">by the team responsible</p></div>
+  </div>
+  <div class="foot"><span>IMMDATA · Sales brief</span><span>4</span></div>
+</section>
+
+<!-- 5 ROLES -->
+<section class="page">
+  <span class="eb">04 · Who uses it</span>
+  <h2>One truth. A screen for every role.</h2>
+  <div class="grid2" style="gap:5mm 6mm">
+    <div style="display:flex;flex-direction:column;gap:3mm"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>immdata.app/money</span></div><img src="../../public/landing/assets/money.webp" alt=""></div><h4>Owner · "Where are we losing money?"</h4><p class="mu" style="font-size:9pt">Value at standard down to actual, to the rupee. Every lost rupee booked to the team that owns it, and an 08:00 briefing that ends with one decision.</p></div>
+    <div style="display:flex;flex-direction:column;gap:3mm"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>immdata.app/home</span></div><img src="../../public/landing/assets/home.webp" alt=""></div><h4>Director · "Which plants are behind, and why?"</h4><p class="mu" style="font-size:9pt">Every plant on one screen, sorted so the ones behind plan come first, with a roll-up map and drill-down to any machine.</p></div>
+    <div style="display:flex;flex-direction:column;gap:3mm"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>immdata.app/unit</span></div><img src="../../public/landing/assets/unit.webp" alt=""></div><h4>Plant head · "Will this shift close on plan?"</h4><p class="mu" style="font-size:9pt">Where every planned minute went, the floor map with stops in red, output by hour against plan, and the top reasons for stops.</p></div>
+    <div style="display:flex;flex-direction:column;gap:3mm"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>immdata.app/tv-ui</span></div><img src="../../public/landing/assets/tvui-oee.webp" alt=""></div><h4>Shop floor · "What is the whole hall doing?"</h4><p class="mu" style="font-size:9pt">A TV playlist sized for a 65-inch screen: hourly OEE, worst machines first, stop reasons and trucks at the gate.</p></div>
+  </div>
+  <div class="foot"><span>IMMDATA · Sales brief</span><span>5</span></div>
+</section>
+
+<!-- 6 MODULES -->
+<section class="page">
+  <span class="eb">05 · Modules</span>
+  <h2>Everything a moulding plant runs on.</h2>
+  <p class="lede">Start with the core. Switch on the other modules plant by plant as each team is ready.</p>
+  <div class="grid2" style="grid-template-columns:1fr 1fr;gap:4mm">
+    <div class="card" style="background:var(--ink);color:#ECEAE6;border-color:var(--ink)"><span class="chip" style="background:#2A2B2E;color:#FE4B1E">Core</span><h4>Live floor and digital twin</h4><p style="color:#A8A298">Every press with status, stop timer and mould change, laid out like your hall in 3D. Click a machine for job, mould, operator and heater zones.</p></div>
+    <div class="card" style="background:var(--ink);color:#ECEAE6;border-color:var(--ink)"><span class="chip" style="background:#2A2B2E;color:#FE4B1E">Core</span><h4>OEE and plan tracking</h4><p style="color:#A8A298">Availability × performance × quality from seconds and shots. Output against plan by hour, shift, plant and region.</p></div>
+    <div class="card" style="background:var(--ink);color:#ECEAE6;border-color:var(--ink)"><span class="chip" style="background:#2A2B2E;color:#FE4B1E">Core</span><h4>Breakdowns and floor apps</h4><p style="color:#A8A298">Tickets open on the machine signal. Supervisor and technician phone apps, escalation and a full repair history.</p></div>
+    <div class="card" style="background:var(--ink);color:#ECEAE6;border-color:var(--ink)"><span class="chip" style="background:#2A2B2E;color:#FE4B1E">Core</span><h4>Shopfloor TV</h4><p style="color:#A8A298">Rotating pages for the hall: timelines, hourly OEE, worst machines, reasons, availability and trucks.</p></div>
+    <div class="card"><span class="chip">Add-on</span><h4>Money view and morning briefing</h4><p>Rupee waterfall that reconciles exactly, loss by owner, biggest leaks and dispatch at risk.</p></div>
+    <div class="card"><span class="chip">Add-on</span><h4>Moulds and setup queue</h4><p>Shots to PM, cavity blocking, change-over times against standard, and guided setup of new moulds and parts.</p></div>
+    <div class="card"><span class="chip">Add-on</span><h4>Planning and capacity</h4><p>Drag-and-drop plan, auto-schedule that groups same-mould jobs, and capacity checks for new enquiries.</p></div>
+    <div class="card"><span class="chip">Add-on</span><h4>Energy</h4><p>Power by machine and by state, kWh per good part, idle burn and peak-demand watch.</p></div>
+    <div class="card"><span class="chip">Add-on</span><h4>Gate and dispatch</h4><p>Trucks from gate-in to gate-out, why each one is waiting, and orders at risk of missing their truck.</p></div>
+    <div class="card"><span class="chip">Add-on</span><h4>People and Ask IMMDATA</h4><p>Rosters, skills and attendance by shift; ask questions in plain words and see the numbers behind each answer.</p></div>
+  </div>
+  <div class="foot"><span>IMMDATA · Sales brief</span><span>6</span></div>
+</section>
+
+<!-- 7 NUMBERS -->
+<section class="page">
+  <span class="eb">06 · Why it pays</span>
+  <h2 style="max-width:150mm">Every OEE point is real money.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">
+    <div class="card" style="gap:3mm">
+      <h3>How OEE works</h3>
+      <svg viewBox="0 0 300 120" style="width:100%">
+        <g font-family="Inter" font-size="9">
+          <text x="0" y="12" fill="#6B675F">Planned time</text><rect x="0" y="16" width="300" height="16" rx="3" fill="#F1F0EE"/><rect x="0" y="16" width="236" height="16" rx="3" fill="#4E8A68"/><rect x="236" y="16" width="26" height="16" fill="#B8954A"/><rect x="262" y="16" width="14" height="16" fill="#8C7DB5"/><rect x="276" y="16" width="24" height="16" rx="3" fill="#B9533F"/><text x="6" y="28" fill="#fff">Running</text>
+          <text x="0" y="52" fill="#6B675F">Running, at standard speed</text><rect x="0" y="56" width="236" height="16" rx="3" fill="#F1F0EE"/><rect x="0" y="56" width="214" height="16" rx="3" fill="#4E8A68" opacity=".8"/>
+          <text x="0" y="92" fill="#6B675F">Good parts</text><rect x="0" y="96" width="214" height="16" rx="3" fill="#F1F0EE"/><rect x="0" y="96" width="204" height="16" rx="3" fill="#4E8A68" opacity=".65"/><rect x="204" y="96" width="10" height="16" fill="#B9533F"/>
+          <text x="244" y="68" fill="#FE4B1E" font-weight="600">P</text><text x="222" y="108" fill="#FE4B1E" font-weight="600">Q</text><text x="300" y="45" fill="#FE4B1E" font-weight="600" text-anchor="end">A</text>
+        </g>
+      </svg>
+      <div class="formula">A = run time ÷ planned time<br>P = shots × standard cycle ÷ run time<br>Q = good parts ÷ all parts<br><b style="color:var(--tx)">OEE = A × P × Q</b></div>
+      <p>Example: A 85% × P 92% × Q 96% = <b style="color:var(--tx)">75.1% OEE</b>. Plants and groups add up seconds and parts before dividing, so every plant is compared on the same formula.</p>
+    </div>
+    <div class="card" style="gap:3mm">
+      <h3>Where the money goes</h3>
+      <svg viewBox="0 0 300 150" style="width:100%">
+        <g font-family="Inter" font-size="8.5">
+          <line x1="0" y1="128" x2="300" y2="128" stroke="#CFCCC7"/>
+          <rect x="4" y="10" width="34" height="118" rx="2" fill="#1F2022"/><rect x="46" y="10" width="34" height="22" fill="#B9533F"/><rect x="88" y="32" width="34" height="8" fill="#B8954A"/><rect x="130" y="40" width="34" height="6" fill="#8C7DB5"/><rect x="172" y="46" width="34" height="8" fill="#C9A86A"/><rect x="214" y="54" width="34" height="5" fill="#D07A66"/><rect x="256" y="59" width="34" height="69" rx="2" fill="#4E8A68"/>
+          <g fill="#6B675F" text-anchor="middle"><text x="21" y="140">At std</text><text x="63" y="140">Down</text><text x="105" y="140">Idle</text><text x="147" y="140">M/C</text><text x="189" y="140">Speed</text><text x="231" y="140">Rejects</text><text x="273" y="140">Actual</text></g>
+        </g>
+      </svg>
+      <p>Value at standard (capacity × contribution per part) minus each loss equals what you actually earned, to the rupee. Every loss is booked to an owner: maintenance, tool room, stores, quality, utilities, production or planning.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:2mm">Illustrative value of OEE gains</h3>
+  <table>
+    <tr><th>Plant</th><th>OEE gain</th><th>Extra good hours / month</th><th>Value / year</th></tr>
+    <tr><td>40 presses · 22 h/day · ₹1,800 per press-hour</td><td class="num">+3 points</td><td class="num">792</td><td class="num">₹1.71 Cr</td></tr>
+    <tr><td>40 presses · 22 h/day · ₹1,800 per press-hour</td><td class="num">+5 points</td><td class="num">1,320</td><td class="num" style="color:var(--o)">₹2.85 Cr</td></tr>
+    <tr><td>40 presses · 22 h/day · ₹1,800 per press-hour</td><td class="num">+8 points</td><td class="num">2,112</td><td class="num">₹4.56 Cr</td></tr>
+  </table>
+  <div class="formula">presses × hours/day × 30 × gain ÷ 100 = extra good hours / month  ·  × contribution per hour × 12 = value / year</div>
+  <p class="mu" style="font-size:8pt">Illustrative estimate, not a quote. Your figure depends on margins, product mix and starting OEE. A pilot measures it on your own machines.</p>
+  <div class="foot"><span>IMMDATA · Sales brief</span><span>7</span></div>
+</section>
+
+<!-- 8 WHY + PILOT -->
+<section class="page dark">
+  <span class="eb">07 · Why IMMDATA</span>
+  <h2 style="max-width:160mm">Generic dashboards count machines. IMMDATA understands moulding.</h2>
+  <div class="grid3" style="gap:4mm">
+    <div style="border:1px solid #2E3033;border-radius:4mm;padding:4.5mm;display:flex;flex-direction:column;gap:2mm"><span class="pn">01</span><h4>The machine signal is the truth</h4><p style="color:#A8A298;font-size:8.8pt">Stops, cycles and shots come from the controller. People add the reason, the team and the fix.</p></div>
+    <div style="border:1px solid #2E3033;border-radius:4mm;padding:4.5mm;display:flex;flex-direction:column;gap:2mm"><span class="pn">02</span><h4>Made for moulds and cavities</h4><p style="color:#A8A298;font-size:8.8pt">Standard cycle, active cavities, family moulds, shots to PM and change-over times in every formula.</p></div>
+    <div style="border:1px solid #2E3033;border-radius:4mm;padding:4.5mm;display:flex;flex-direction:column;gap:2mm"><span class="pn">03</span><h4>Rupees, owned by a team</h4><p style="color:#A8A298;font-size:8.8pt">Losses valued at your contribution margin and booked to the team that owns them.</p></div>
+    <div style="border:1px solid #2E3033;border-radius:4mm;padding:4.5mm;display:flex;flex-direction:column;gap:2mm"><span class="pn">04</span><h4>Phone-first on the floor</h4><p style="color:#A8A298;font-size:8.8pt">Big buttons, photos and two-tap flows. Almost no typing for supervisors and technicians.</p></div>
+    <div style="border:1px solid #2E3033;border-radius:4mm;padding:4.5mm;display:flex;flex-direction:column;gap:2mm"><span class="pn">05</span><h4>One formula, every level</h4><p style="color:#A8A298;font-size:8.8pt">Machine, plant, region and group on the same OEE and plan formulas, so plants compare fairly.</p></div>
+    <div style="border:1px solid #2E3033;border-radius:4mm;padding:4.5mm;display:flex;flex-direction:column;gap:2mm"><span class="pn">06</span><h4>Modular, plant by plant</h4><p style="color:#A8A298;font-size:8.8pt">Start with the core and add modules as each team is ready. Pay for what you switch on.</p></div>
+  </div>
+  <span class="eb" style="margin-top:3mm">A typical pilot · one plant, four weeks</span>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;position:relative">
+    <div style="position:absolute;left:6mm;right:6mm;top:5mm;height:2px;background:#FE4B1E"></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:2mm"><span style="width:10mm;height:10mm;border-radius:99px;background:#FE4B1E;color:#fff;display:grid;place-items:center;font:600 8pt Mono">W1</span><h4>Connect the machines</h4><p style="color:#A8A298;font-size:8.6pt">Fit the connector and map run, fault and shot signals.</p></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:2mm"><span style="width:10mm;height:10mm;border-radius:99px;background:#FE4B1E;color:#fff;display:grid;place-items:center;font:600 8pt Mono">W2</span><h4>Load the masters</h4><p style="color:#A8A298;font-size:8.6pt">Moulds, cavities, standard cycles, parts and prices.</p></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:2mm"><span style="width:10mm;height:10mm;border-radius:99px;background:#FE4B1E;color:#fff;display:grid;place-items:center;font:600 8pt Mono">W3</span><h4>Go live on the floor</h4><p style="color:#A8A298;font-size:8.6pt">Floor apps, hall TVs and alerts, with training shift by shift.</p></div>
+    <div style="position:relative;display:flex;flex-direction:column;gap:2mm"><span style="width:10mm;height:10mm;border-radius:99px;background:#FE4B1E;color:#fff;display:grid;place-items:center;font:600 8pt Mono">W4</span><h4>First money review</h4><p style="color:#A8A298;font-size:8.6pt">Real OEE, top losses by owner and the first briefing.</p></div>
+  </div>
+  <div style="margin-top:auto;border-radius:5mm;background:linear-gradient(120deg,#FE4B1E,#B8381A);padding:8mm;display:grid;grid-template-columns:1.2fr 1fr;gap:6mm;align-items:center">
+    <div style="display:flex;flex-direction:column;gap:2.5mm"><h2 style="font-size:28pt;color:#fff">Start with one plant.</h2><p style="color:#FFE1D7;font-size:10pt">See your real OEE, your top losses and who owns them within a month, measured on your own machines.</p></div>
+    <div style="display:flex;flex-direction:column;gap:2mm;color:#fff;font-size:9.5pt">
+      <b style="font-size:11pt">What we need from you</b>
+      <span>· Your machine list: make, tonnage, controller</span>
+      <span>· One network point or 4G link per plant</span>
+      <span>· One pilot champion: plant head or production manager</span>
+      <b style="margin-top:2mm">__CONTACT__</b>
+    </div>
+  </div>
+  <div class="foot" style="color:#6B675F"><span>IMMDATA · by AGG Technology</span><span>8</span></div>
+</section>
+</body>
+</html>

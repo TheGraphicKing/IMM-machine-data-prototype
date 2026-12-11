@@ -3,6 +3,16 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/landing"
+  to = "/landing/"
+  status = 301
+
+[[redirects]]
+  from = "/brochure"
+  to = "/IMMDATA-brochure.pdf"
+  status = 302
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
