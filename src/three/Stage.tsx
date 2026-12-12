@@ -1,11 +1,41 @@
 import { Canvas, type CanvasProps } from '@react-three/fiber';
 import { Bloom, EffectComposer, Vignette, ChromaticAberration } from '@react-three/postprocessing';
 import { BlendFunction } from 'postprocessing';
-import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { useSim } from '../sim/store';
 
 const CA_OFFSET = new THREE.Vector2(0.0006, 0.0006);
+
+/** Some locked-down PCs have WebGL switched off; the 3D views then step aside instead of breaking the screen. */
+let webgl: boolean | null = null;
+const hasWebGL = () => {
+  if (webgl === null) {
+    try {
+      const c = document.createElement('canvas');
+      webgl = !!(c.getContext('webgl2') || c.getContext('webgl'));
+    } catch {
+      webgl = false;
+    }
+  }
+  return webgl;
+};
+function NoWebGL() {
+  return (
+    <div className="absolute inset-0 grid place-items-center p-4 text-center text-[12px] text-fg3">
+      3D view needs WebGL, which is turned off in this browser. Everything else works as usual.
+    </div>
+  );
+}
+class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <NoWebGL /> : this.props.children;
+  }
+}
 
 /** Canvas wrapper: DPR capped at 1.75, pauses when off-screen / tab hidden, bloom unless calm. */
 export default function Stage({
@@ -37,6 +67,7 @@ export default function Stage({
   const background = bg ?? (theme === 'dark' ? '#18191B' : '#F4F3F1');
   return (
     <div ref={ref} className={className} style={className?.includes('absolute') ? undefined : { position: 'relative' }}>
+      {!hasWebGL() ? <NoWebGL /> : <Guard>
       <Canvas
         dpr={[1, 1.75]}
         frameloop={visible && tabVisible ? 'always' : 'never'}
@@ -61,6 +92,7 @@ export default function Stage({
           </EffectComposer>
         )}
       </Canvas>
+      </Guard>}
     </div>
   );
 }
