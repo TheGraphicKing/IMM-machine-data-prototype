@@ -93,7 +93,8 @@ export const useSim = create<SimState>((set, get) => ({
   scope: { kind: 'corp' },
   modules: { ...allModules, ...(saved.modules ?? {}) },
   basis: 'cm',
-  entered: false,
+  // ?embed (e.g. the app shown inside the landing page) opens straight into the demo
+  entered: typeof location !== 'undefined' && /[?&]embed\b/.test(location.search + location.hash),
   paletteOpen: false,
   demoOpen: false,
   tourOn: false,

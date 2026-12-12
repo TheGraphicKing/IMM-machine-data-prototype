@@ -71,7 +71,11 @@ nav.on { background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px }
 .mock-wrap { position: relative; perspective: 1600px }
 .mock { border-radius: 22px; background: #fff; box-shadow: 0 1px 0 rgba(11,15,20,.04), 0 30px 80px -24px rgba(11,15,20,.22), 0 0 0 1px var(--line); transform: rotateY(-8deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.22,1,.36,1) }
-.mock svg { width: 100%; height: auto }
+.mock { overflow: hidden }
+.mock img { display: block; width: 100%; height: auto }
+.bbar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #FAFAFA }
+.bbar i { width: 10px; height: 10px; border-radius: 50%; background: #E1E3E6 }
+.bbar span { margin-left: 10px; font: 500 12px var(--body); color: var(--mute) }
 .note { position: absolute; left: -36px; bottom: -26px; display: flex; gap: 12px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px -16px rgba(11,15,20,.28), 0 0 0 1px var(--line); font-size: 14px; line-height: 1.35; transform: translateZ(60px) }
 .note i { flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--red-soft); display: grid; place-items: center }
 .note i::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulse 1.6s infinite }
@@ -151,6 +155,33 @@ footer { border-top: 1px solid var(--line); padding-block: 32px calc(32px + env(
 footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--mute) }
 footer .logo { font-size: 18px }
 
+
+/* live app */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 40px; align-items: end }
+.split .sub { padding-bottom: 6px }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: 18px } }
+.live { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; margin-top: clamp(48px, 6vw, 72px); align-items: start }
+@media (max-width: 980px) { .live { grid-template-columns: minmax(0, 1fr) } }
+.screens { display: flex; flex-direction: column; gap: 4px }
+.screens button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 14px; transition: background .2s }
+.screens button:hover { background: var(--soft) }
+.screens button[aria-selected="true"] { background: var(--ink); color: #fff }
+.screens button[aria-selected="true"] span { color: #A7ADB8 }
+.screens button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+.screens b { font: 600 16px var(--display); letter-spacing: -.01em }
+.screens span { font-size: 13.5px; color: var(--mute) }
+@media (max-width: 980px) { .screens { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none } .screens button { flex: none; padding: 10px 14px; border: 1px solid var(--line) } .screens span { display: none } }
+.appframe { border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 70px -30px rgba(11,15,20,.28) }
+.appframe .bbar a { margin-left: auto; font: 500 12.5px var(--body); color: var(--blue) }
+.appview { position: relative; aspect-ratio: 16 / 10; background: var(--soft); overflow: hidden }
+.appview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left }
+.appview iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; background: #fff; opacity: 0; transition: opacity .4s }
+.appview iframe.ready { opacity: 1 }
+.apphint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); font-size: 13px; color: var(--ink2); background: rgba(255,255,255,.92); border-radius: 999px; padding: 7px 14px; box-shadow: 0 0 0 1px var(--line); transition: opacity .3s; white-space: nowrap }
+.points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+.points li { font-size: 15px; color: var(--ink2); padding-top: 14px; border-top: 1px solid var(--line) }
+@media (max-width: 640px) { .points { grid-template-columns: minmax(0, 1fr); gap: 0 } .points li { padding: 12px 0 } }
+
 /* reveal */
 .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1) }
 .rv.in { opacity: 1; transform: none }
@@ -165,7 +196,7 @@ footer .logo { font-size: 18px }
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="7" width="8" height="26" rx="4" fill="currentColor"/><rect x="27" y="7" width="8" height="26" rx="4" fill="currentColor"/><circle cx="20" cy="20" r="4.6" fill="#2B4BFF"/></svg>
     <span><span class="i">ı<b></b></span>mmdata</span>
   </a>
-  <div class="nav-r"><a class="hide-s" href="#solution">Product</a><a class="hide-s" href="#contact">Contact</a><a class="btn btn-k" href="#contact">Book a demo</a></div>
+  <div class="nav-r"><a class="hide-s" href="#solution">Product</a><a class="hide-s" href="#live">Live demo</a><a class="hide-s" href="#contact">Contact</a><a class="btn btn-k" href="#contact">Book a demo</a></div>
 </div></nav>
 
 <!-- HERO -->
@@ -174,41 +205,12 @@ footer .logo { font-size: 18px }
     <span class="kicker rv">For injection moulding plants</span>
     <h1 class="rv">Know the moment a machine stops.</h1>
     <p class="sub rv">IMMDATA connects every machine and shows live OEE, instant alerts and losses in rupees.</p>
-    <div class="cta rv"><a class="btn btn-k" href="#contact">Book a demo</a><a class="btn btn-l" href="#contact" data-tel>Call us</a></div>
+    <div class="cta rv"><a class="btn btn-k" href="#contact">Book a demo</a><a class="btn btn-l" href="#live">See the app</a></div>
   </div>
   <div class="mock-wrap rv" id="mockWrap">
     <div class="mock" id="mock">
-      <svg viewBox="0 0 560 400" role="img" aria-label="IMMDATA live floor view: 12 machines, one stopped, OEE 74.9%, lost today ₹32.6 lakh">
-        <rect width="560" height="400" rx="22" fill="#fff"/>
-        <g font-family="Inter Tight, Inter, sans-serif">
-          <text x="28" y="44" font-size="16" font-weight="600" fill="#0B0F14" letter-spacing="-.3">Plant 1 · Live</text>
-          <circle class="dot-live" cx="134" cy="39" r="4" fill="#2B4BFF"/>
-          <text x="532" y="44" font-size="14" fill="#868C95" text-anchor="end">11:42</text>
-          <line x1="28" y1="64" x2="532" y2="64" stroke="#E8E9EB"/>
-          <g id="grid" transform="translate(28,84)"></g>
-          <g transform="translate(400,84)">
-            <rect width="132" height="132" rx="16" fill="#F5F6F7"/>
-            <circle cx="66" cy="62" r="38" fill="none" stroke="#E2E5EE" stroke-width="9"/>
-            <circle id="oeeArc" cx="66" cy="62" r="38" fill="none" stroke="#2B4BFF" stroke-width="9" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="59.9" transform="rotate(-90 66 62)"/>
-            <text x="66" y="69" font-size="20" font-weight="600" fill="#0B0F14" text-anchor="middle" letter-spacing="-.5">74.9%</text>
-            <text x="66" y="119" font-size="12" fill="#868C95" text-anchor="middle">OEE now</text>
-          </g>
-          <g transform="translate(400,232)">
-            <rect width="132" height="72" rx="16" fill="#F5F6F7"/>
-            <text x="16" y="28" font-size="12" fill="#868C95">Lost today</text>
-            <text x="16" y="54" font-size="22" font-weight="600" fill="#0B0F14" letter-spacing="-.6">₹32.6 L</text>
-          </g>
-          <g transform="translate(28,326)">
-            <text x="0" y="0" font-size="12" fill="#868C95">IMM-07 · today</text>
-            <rect x="0" y="12" width="504" height="14" rx="7" fill="#EEF1FF"/>
-            <rect x="0" y="12" width="360" height="14" rx="7" fill="#2B4BFF"/>
-            <rect x="350" y="12" width="24" height="14" fill="#F2A93B"/>
-            <rect x="374" y="12" width="110" height="14" fill="#2B4BFF"/>
-            <rect x="476" y="12" width="28" height="14" rx="7" fill="#F0482E"/>
-            <text x="0" y="48" font-size="11" fill="#B0B5BC">06:00</text><text x="504" y="48" font-size="11" fill="#B0B5BC" text-anchor="end">now</text>
-          </g>
-        </g>
-      </svg>
+      <div class="bbar"><i></i><i></i><i></i><span>immdata · live demo</span></div>
+      <img src="screens/home.webp" alt="IMMDATA home screen: every plant as a 3D tower, live OEE, machines down and money lost today" width="1600" height="1000">
     </div>
     <div class="note"><i></i><div><b>IMM-07 stopped</b><span>Heater alarm · 2 min ago</span></div></div>
     <div class="note note2"><i></i><div><b>Maintenance is on it</b><span>Assigned in 2 taps</span></div></div>
@@ -292,9 +294,28 @@ footer .logo { font-size: 18px }
   </div>
 </div></section>
 
+<!-- LIVE APP -->
+<section class="sec" id="live" style="padding-top:0"><div class="wrap">
+  <span class="kicker rv"><b>03</b> See it live</span>
+  <div class="split">
+    <h2 class="h2 rv" style="margin-top:22px">Click through the real app.</h2>
+    <p class="sub rv">This is the live demo running on a sample group of 12 plants. Pick a screen, then explore on your own.</p>
+  </div>
+  <div class="live rv">
+    <div class="screens" id="screens" role="tablist" aria-label="App screens"></div>
+    <div class="appcol">
+      <div class="appframe">
+        <div class="bbar"><i></i><i></i><i></i><span id="appUrl">immdata · home</span><a id="appOpen" href="#" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="appview" id="appView"><img id="appShot" src="screens/home.webp" alt="" width="1600" height="1000"><div class="apphint" id="appHint">Loading the live app…</div></div>
+      </div>
+      <ul class="points" id="points"></ul>
+    </div>
+  </div>
+</div></section>
+
 <!-- WHY -->
 <section class="sec" id="why" style="padding-top:0"><div class="wrap">
-  <span class="kicker rv"><b>03</b> Why IMMDATA</span>
+  <span class="kicker rv"><b>04</b> Why IMMDATA</span>
   <h2 class="h2 rv" style="margin-top:22px">Built for moulding. Not a generic dashboard.</h2>
   <div class="why">
     <div class="rv"><span class="big">Any machine</span><p>Old or new, any make. No replacement needed.</p></div>
@@ -307,7 +328,7 @@ footer .logo { font-size: 18px }
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="value rv">
     <div>
-      <span class="kicker"><b>04</b> Why it pays</span>
+      <span class="kicker"><b>05</b> Why it pays</span>
       <div class="num">+5 <em>OEE</em><br>≈ ₹2.8 Cr</div>
       <p>A year, for a 40-press plant. Small gains in uptime add up fast.</p>
       <small>Illustrative: 40 presses, 22 h a day, ₹1,800 contribution per press-hour. A pilot measures your real number.</small>
@@ -318,7 +339,7 @@ footer .logo { font-size: 18px }
 
 <!-- CONTACT -->
 <section class="sec" id="contact" style="padding-top:0"><div class="wrap">
-  <span class="kicker rv"><b>05</b> Get started</span>
+  <span class="kicker rv"><b>06</b> Get started</span>
   <h2 class="h2 rv" style="margin-top:22px">See it on your own floor.</h2>
   <div class="steps">
     <div class="step on rv"><h3>Book a demo</h3><p>30 minutes. Online or at your plant.</p></div>
@@ -378,17 +399,55 @@ document.querySelectorAll('.rv').forEach((el) => { const sib = [...el.parentElem
 /* hero mock and flow diagram details */
 const NS = 'http://www.w3.org/2000/svg';
 const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
-const grid = $('#grid');
-['run','run','run','idle','run','run','stop','run','run','run','run','run'].forEach((s, i) => {
-  const g = mk('g', { transform: `translate(${(i % 4) * 90},${Math.floor(i / 4) * 74})` }, grid);
-  mk('rect', { width: 80, height: 62, rx: 12, fill: s === 'stop' ? '#FDEDEA' : '#F5F6F7' }, g);
-  if (s !== 'stop') mk('circle', { cx: 66, cy: 14, r: 4.5, fill: s === 'idle' ? '#F2A93B' : '#2B4BFF' }, g);
-  const t = mk('text', { x: 12, y: 50, 'font-size': 12, fill: s === 'stop' ? '#F0482E' : '#868C95', 'font-family': 'Inter, sans-serif' }, g);
-  t.textContent = 'IMM-' + String(i + 1).padStart(2, '0');
-  if (s === 'stop') { const tt = mk('text', { x: 12, y: 24, 'font-size': 13, 'font-weight': 600, fill: '#F0482E', 'font-family': 'Inter Tight, Inter, sans-serif' }, g); tt.textContent = 'Stopped'; }
-});
 const mini = $('#mini');
 for (const m of [mini, $('#miniV')]) for (let i = 0; i < 9; i++) { const x = (i % 3) * 52, y = Math.floor(i / 3) * (m === mini ? 28 : 20); mk('rect', { x, y, width: 44, height: m === mini ? 20 : 14, rx: 5, fill: '#F5F6F7' }, m); mk('circle', { cx: x + 36, cy: y + (m === mini ? 10 : 7), r: 3.2, fill: i === 4 ? '#F0482E' : '#2B4BFF' }, m); }
+
+/* live app: the real IMMDATA app, embedded and scaled */
+const SCREENS = [
+  { k: 'Home', r: '/home', img: 'home', d: 'Every plant at a glance', pts: ['Output vs plan, OEE, machines down and money lost, live', 'Each plant as a tower: height is output, colour is plan status', 'Plants behind plan listed first'] },
+  { k: 'Plant', r: '/unit/MN1', img: 'unit', d: 'Where every minute of the shift went', pts: ['Availability × performance × quality, measured', 'Planned time split into running, idle, mould change and down', 'Floor map, output by hour and top stop reasons'] },
+  { k: 'Digital twin', r: '/twin/MN1', img: 'twin', d: 'The whole floor in 3D', pts: ['Every press with its live status and stop timer', 'Mould changes, trucks and people on the floor', 'Click any machine for its job and mould'] },
+  { k: 'Machine', r: '/machine/MN1-07', img: 'machine', d: 'One press, in full detail', pts: ['3D model with heater zones by temperature', 'Cycle time and part weight, shot by shot', 'Live ticket: who is fixing it and since when'] },
+  { k: 'Breakdowns', r: '/breakdowns?view=phones', img: 'phones', d: 'Supervisor and technician apps', pts: ['Assign a team with a photo in two taps', '"I\'m on it", spare request, fixed, verified', 'Every stop gets an owner and a root cause'] },
+  { k: 'Money', r: '/money', img: 'money', d: 'Every rupee lost, and who owns it', pts: ['Value at standard down to actual, to the rupee', 'Losses booked to maintenance, tool room, stores…', 'A morning briefing with one decision for today'] },
+  { k: 'Shopfloor TV', r: '/tv-ui', img: 'tvui-oee', d: 'What the whole hall sees', pts: ['Sized for a 65-inch screen, read at 10 m', 'Hourly OEE, worst machines first, stop reasons', 'Trucks at the gate against your wait limits'] },
+];
+const onSite = location.pathname.startsWith('/landing');
+const APP = onSite ? '/?embed=1' : 'app/index.html?embed=1';
+const appUrl = (r) => APP + '#' + r;
+const screensEl = $('#screens'), view = $('#appView'), shot = $('#appShot'), hint = $('#appHint');
+screensEl.innerHTML = SCREENS.map((x, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-i="${i}"><b>${x.k}</b><span>${x.d}</span></button>`).join('');
+let frame = null, cur = 0;
+const wideEnough = () => view.clientWidth >= 560;
+function fit() { if (frame) frame.style.transform = `scale(${view.clientWidth / 1440})`; }
+new ResizeObserver(fit).observe(view);
+function select(i, fromApp) {
+  cur = i; const x = SCREENS[i];
+  screensEl.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  $('#points').innerHTML = x.pts.map((p) => `<li>${p}</li>`).join('');
+  $('#appUrl').textContent = 'immdata · ' + x.k.toLowerCase();
+  $('#appOpen').href = onSite ? appUrl(x.r) : 'https://claude.ai/artifact/TjYUytrGzCpLPmYkMq2nYF';
+  shot.src = `screens/${x.img}.webp`;
+  shot.style.objectFit = x.img === 'phones' ? 'contain' : 'cover';
+  if (frame && !fromApp) { try { frame.contentWindow.location.hash = '#' + x.r; } catch { frame.src = appUrl(x.r); } }
+}
+screensEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) select(+b.dataset.i); });
+function loadApp() {
+  if (frame || !wideEnough()) { if (!wideEnough()) hint.textContent = 'Open full screen to try the live app'; return; }
+  frame = document.createElement('iframe');
+  frame.title = 'IMMDATA live demo'; frame.loading = 'lazy';
+  frame.src = appUrl(SCREENS[cur].r);
+  frame.addEventListener('load', () => {
+    fit(); setTimeout(() => { frame.classList.add('ready'); hint.textContent = 'Live · click anything'; setTimeout(() => (hint.style.opacity = 0), 2600); }, 900);
+    // follow navigation inside the app (the router updates the hash without a hashchange event)
+    let last = '';
+    setInterval(() => { try { const h = frame.contentWindow.location.hash.slice(1); if (h === last) return; last = h; const i = SCREENS.findIndex((x) => h.split('?')[0] === x.r.split('?')[0]); if (i >= 0 && i !== cur) select(i, true); } catch {} }, 500);
+  });
+  view.appendChild(frame); fit();
+}
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { loadApp(); o.disconnect(); } }, { rootMargin: '400px' }).observe(view);
+select(0);
+
 const mw = $('#mockWrap'), mock = $('#mock');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
   mw.addEventListener('mousemove', (e) => { const r = mw.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; mock.style.transform = `rotateY(${-8 + x * 10}deg) rotateX(${4 - y * 8}deg)`; });
