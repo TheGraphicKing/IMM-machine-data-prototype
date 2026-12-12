@@ -89,5 +89,6 @@ Wherever a number has a shape, it is drawn rather than written: towers for plant
 
 | Path | What it is |
 |---|---|
-| `/landing/` | One-scroll product landing page: live 3D factory hero, exploded "four layers" product view, a breakdown followed from signal to rupee, role tabs with real screenshots, module cards, OEE and ROI calculators, pilot plan and FAQ. Source: `public/landing/index.html` (self-hosted three.js and GSAP in `public/landing/vendor/`, screenshots in `public/landing/assets/`). Set `CONTACT` at the top of its script to show an email or phone for booking pilots. |
-| `/IMMDATA-brochure.pdf` (also `/brochure`) | 8-page A4 sales brief to send after a meeting. Source: `marketing/brochure/brochure.html`; rebuild with `node marketing/brochure/build.mjs "Contact line"` (needs the `playwright` package and Chromium). |
+| `/landing/` | Minimal one-page site: problem → solution → why IMMDATA → why it pays → book a demo / call / email. Source `public/landing/index.html` (self-hosted fonts in `public/landing/fonts/`). Set `CONTACT` at the top of its script. |
+| `/IMMDATA-brochure.pdf` (also `/brochure`) | 2-page A4 print brochure. Source `marketing/brochure/brochure.html`; rebuild with `node marketing/brochure/build.mjs --phone "…" --email … --web …` (needs `playwright` and Chromium). |
+| `/brand/` | Logo mark (`mark.svg`) and favicon (`favicon.svg`): two mould platens closing on one point, the moment data is captured. Wordmark is lowercase “immdata” in Inter Tight 600 with a blue dot on the i. Colours: ink #0B0F14, blue #2B4BFF, alert red #F0482E. |
